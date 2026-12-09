@@ -55,3 +55,20 @@
 1. `play_first()`: Thêm kiểm tra danh sách rỗng, trả về "Danh sách phát đang trống." nếu rỗng.
 2. `next_song()`: Thêm kiểm tra `current is None` (trả về "Chưa phát bài nào.") và kiểm tra `current.next is None` (trả về "Đã ở bài cuối, không thể chuyển tiếp.").
 3. `prev_song()`: Sửa `self.current.next` thành `self.current.prev`, thêm kiểm tra `current is None` và kiểm tra `current.prev is None` (trả về "Đã ở bài đầu, không thể lùi.").
+
+## 4. Bảng trạng thái lỗi và sửa chữa
+
+| Vị trí | Lỗi mô tả | Nguyên nhân | Sửa chữa |
+|--------|-----------|-----------|----------|
+| `next_song()` | Crash khi bấm "Bài tiếp theo" ở bài cuối | Không kiểm tra `current.next is None` trước khi diyor | Thêm kiểm tra và giữ `current` nguyên nếu đang ở bài cuối |
+| `next_song()` | Crash khi chưa phát bài nào | `current` là `None`, không thể truy cập `.value` | Thêm kiểm tra `current is None` |
+| `prev_song()` | Wrong direction - nhảy sang bài sau thay vì bài trước | Sử dụng `self.current.next` thay vì `self.current.prev` | Sửa thành `self.current.prev` |
+| `prev_song()` | Crash khi bấm "Bài trước" ở bài đầu | Không kiểm tra `current.prev is None` trước khi diyor | Thêm kiểm tra và giữ `current` nguyên nếu đang ở bài đầu |
+| `prev_song()` | Crash khi chưa phát bài nào | `current` là `None` | Thêm kiểm tra `current is None` |
+| `play_first()` | Crash khi danh sách rỗng | Gán `current = self.head = None` rồi truy cập `.value` | Thêm kiểm tra `head is None` |
+| `play_first()` | Không có thông báo cho danh sách rỗng | Thiếu trường hợp xử lý | Thêm trả về "Danh sách phát đang trống." |
+
+## 5. Kết quả kiểm tra
+
+- Chạy `python trinh_phat.py`: Kết quả khớp đúng mẫu expected (11 dòng chữ)
+- Chạy `pytest -q`: 5/5 test pass
